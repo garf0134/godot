@@ -31,6 +31,14 @@
 #include "core/math/math_funcs_binary.h"
 #include "tests/test_macros.h"
 
+#ifdef _MSC_VER
+// MSVC (the windows-2025-vs2026 runner image from 20261111) reports C4723,
+// "potential divide by 0", in Math::cubic_interpolate_in_time once this
+// file's constant arguments are inlined into it, though every division there
+// is guarded by its `== 0 ?` test. dev_mode builds treat it as an error.
+#pragma warning(disable : 4723)
+#endif
+
 TEST_FORCE_LINK(test_math_funcs)
 
 namespace TestMathFuncs {
