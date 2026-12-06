@@ -455,6 +455,11 @@ void NavMeshQueries3D::_query_task_build_path_corridor(NavMeshPathQueryTask3D &p
 			navigation_polys[_bp_id].traveled_distance = 0;
 			least_cost_id = _bp_id;
 			reachable_end = nullptr;
+			// The second pass walks only polygons the first reached, so it must not
+			// inherit the first pass's count: an island smaller than
+			// path_search_max_polygons would otherwise hit the cap partway through
+			// it, clear the heap and fail the reachable check above.
+			processed_polygon_count = 0;
 		} else {
 			// Pop the polygon with the lowest travel cost from the heap of traversable polygons.
 			least_cost_id = p_query_task.path_query_slot->poly_to_id[traversable_polys.pop()->poly];
